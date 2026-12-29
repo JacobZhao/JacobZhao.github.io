@@ -26,7 +26,7 @@ def profile():
     return '''<aside class="profile" aria-label="Dafang Zhao's profile">
       <img class="portrait" src="assets/portrait.jpg" alt="Dafang Zhao" width="160" height="160">
       <h2 class="profile-name">Dafang Zhao</h2>
-      <p class="profile-role">Specially Appointed<br>Assistant Professor</p>
+      <p class="profile-role">Assistant Professor</p>
       <p class="profile-institution">The University of Osaka<span>Graduate School of Information<br>Science and Technology</span></p>
       <ul class="profile-links"><li class="location">''' + icon('pin') + 'Osaka, Japan</li>' + ''.join(f'<li>{icon(i)}<a href="{escape(url)}">{title}</a></li>' for i,title,url in links) + '''</ul>
       <p class="sidebar-note">AI for energy · Smart buildings<br>Optimization · Cyber-physical systems</p>
@@ -46,12 +46,12 @@ def pub(p):
 def wrap(content, page='home'):
     title = 'Dafang Zhao | AI for Energy' if page == 'home' else 'Publications | Dafang Zhao'
     canonical = SITE + ('' if page == 'home' else 'publications.html')
-    schema = {'@context':'https://schema.org','@type':'Person','name':'Dafang Zhao','url':SITE,'image':SITE+'assets/portrait.jpg','jobTitle':'Specially Appointed Assistant Professor','affiliation':{'@type':'Organization','name':'The University of Osaka'},'sameAs':[SCHOLAR,'https://github.com/JacobZhao','https://orcid.org/0000-0001-8107-4260','https://researchmap.jp/zhaodafang?lang=en']}
+    schema = {'@context':'https://schema.org','@type':'Person','name':'Dafang Zhao','url':SITE,'image':SITE+'assets/portrait.jpg','jobTitle':'Assistant Professor','affiliation':{'@type':'Organization','name':'The University of Osaka'},'sameAs':[SCHOLAR,'https://github.com/JacobZhao','https://orcid.org/0000-0001-8107-4260','https://researchmap.jp/zhaodafang?lang=en']}
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="Dafang Zhao, Specially Appointed Assistant Professor at The University of Osaka. Research in AI for energy, HVAC control, battery scheduling, and optimization.">
+<meta name="description" content="Dafang Zhao, Assistant Professor at The University of Osaka. Research in AI for energy, HVAC control, battery scheduling, and optimization.">
 <meta name="theme-color" content="#14777b"><meta property="og:type" content="website"><meta property="og:title" content="{title}">
 <meta property="og:description" content="AI, optimization, and intelligent energy systems. Research, publications, and academic background."><meta property="og:url" content="{canonical}">
 <link rel="canonical" href="{canonical}"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
@@ -68,7 +68,7 @@ def home():
     preprints = [p for p in PUBLICATIONS if p['type']=='preprint']
     selected = [p for p in PUBLICATIONS if p.get('selected')]
     content = '''<p class="eyebrow">AI · Optimization · Energy</p><h1>About me</h1>
-    <p class="intro">I am a <strong>Specially Appointed Assistant Professor</strong> at <a href="https://www.osaka-u.ac.jp/en">The University of Osaka</a>, working in the <a href="https://www-ise2.ist.osaka-u.ac.jp/en/">Information Systems Synthesis Laboratory</a>.</p>
+    <p class="intro">I am an <strong>Assistant Professor</strong> at <a href="https://www.osaka-u.ac.jp/en">The University of Osaka</a>, working in the <a href="https://www-ise2.ist.osaka-u.ac.jp/en/">Information Systems Synthesis Laboratory</a>.</p>
     <p>My research connects artificial intelligence, mathematical optimization, and real-world energy systems. I develop data-driven models and control methods that make buildings and distributed energy resources more efficient, flexible, and responsive to people's needs.</p>
     <p>My work spans HVAC energy management, demand-side flexibility, battery scheduling, and renewable energy integration, with an emphasis on interpretable models and experimental validation. I am also exploring how physically constrained agentic AI can support energy scheduling.</p>
     <p>I received my Ph.D. in Information Science from Osaka University in 2022 and my master's degree from Nara Institute of Science and Technology (NAIST).</p>
@@ -85,7 +85,7 @@ def home():
     content += ''.join(pub(p) for p in selected)
     content += '''</ul><a class="all-link" href="publications.html">Browse all publications <span aria-hidden="true">→</span></a></section>
     <section class="section" id="background" aria-labelledby="background-title"><div class="section-heading"><h2 id="background-title">Academic background</h2></div>
-    <div class="timeline"><div class="timeline-time">2022 – present</div><div><strong>Specially Appointed Assistant Professor</strong><p>The University of Osaka<br>Graduate School of Information Science and Technology</p></div></div>
+    <div class="timeline"><div class="timeline-time">2022 – present</div><div><strong>Assistant Professor</strong><p>The University of Osaka<br>Graduate School of Information Science and Technology</p></div></div>
     <div class="timeline"><div class="timeline-time">2022</div><div><strong>Ph.D. in Information Science</strong><p>Osaka University</p><a href="https://hdl.handle.net/11094/89577">Doctoral thesis ↗</a></div></div>
     <div class="timeline"><div class="timeline-time">Master's degree</div><div><strong>Nara Institute of Science and Technology</strong><p>NAIST, Japan</p></div></div></section>
     <section class="contact-box" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">Get in touch</h2><p>For research discussions and collaboration in intelligent energy systems, please contact me by email.</p><a href="mailto:zhao.dafang@ist.osaka-u.ac.jp">zhao.dafang@ist.osaka-u.ac.jp ↗</a></section>'''
